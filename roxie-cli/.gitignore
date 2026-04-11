@@ -1,0 +1,24 @@
+# Binaries
+roxie-cli
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Build output
+bin/
+dist/
+build/
+
+# Go test/coverage artifacts
+*.test
+*.out
+coverage.out
+
+# Environment and local files
+.env
+.env.*
+.DS_Store
+.roxie-cli-history
+.roxie-cache/
