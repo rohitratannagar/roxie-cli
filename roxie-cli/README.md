@@ -1,91 +1,86 @@
 # Roxie CLI
 
-Roxie CLI is a small interactive shell written in Go.
-It starts a REPL and lets you run files or commands from one prompt.
+Roxie CLI is an interactive shell with prompt `rx :)`.
 
-## Requirements
+## Download
 
-- Go 1.26+
+Download the latest binary from:
 
-## Run Locally
+- [https://github.com/rohitratannagar/roxie-cli/releases/latest](https://github.com/rohitratannagar/roxie-cli/releases/latest)
+
+Choose the file for your OS:
+
+- Windows: `roxie-cli_*_windows_amd64.zip` (or `windows_arm64.zip`)
+- macOS: `roxie-cli_*_darwin_amd64.tar.gz` or `darwin_arm64.tar.gz`
+- Linux: `roxie-cli_*_linux_amd64.tar.gz` or `linux_arm64.tar.gz`
+
+## Install
+
+### Windows
+
+1. Extract the `.zip` file.
+2. Move `roxie-cli.exe` to a stable folder, for example `C:\Tools\roxie-cli\`.
+3. Add that folder to the system `Path`.
+4. Open a new terminal and run:
+
+```powershell
+roxie-cli
+```
+
+### macOS / Linux
+
+1. Extract the archive.
+2. Make it executable.
+3. Move it to a directory in `PATH`.
 
 ```bash
-go run .
+tar -xzf roxie-cli_*.tar.gz
+chmod +x roxie-cli*
+sudo mv roxie-cli* /usr/local/bin/roxie-cli
+roxie-cli
 ```
 
-You should see:
+## Configure In VS Code
 
-```text
-Welcome to the Roxie CLI!
-<<
+### Windows
+
+Add this in VS Code settings JSON:
+
+```json
+{
+  "terminal.integrated.profiles.windows": {
+    "Roxie CLI": {
+      "path": "C:\\Tools\\roxie-cli\\roxie-cli.exe"
+    }
+  },
+  "terminal.integrated.defaultProfile.windows": "Roxie CLI"
+}
 ```
 
-## Build
+### macOS
 
-```bash
-go build -o roxie-cli
-./roxie-cli
+```json
+{
+  "terminal.integrated.profiles.osx": {
+    "Roxie CLI": {
+      "path": "/usr/local/bin/roxie-cli"
+    }
+  },
+  "terminal.integrated.defaultProfile.osx": "Roxie CLI"
+}
 ```
 
-## Commands
+### Linux
 
-- `help` - show all available commands
-- `help <command>` - show one command description
-- `run <file-or-command> [args...]` - run a supported file or a system command
-- `fetch <url-or-endpoint> [--refresh]` - fetch API/web response with local cache
-- `clear` - clear the terminal screen
-- `exit` - quit the CLI
-
-## `run` Behavior
-
-`run` checks whether the first argument is a file path:
-
-- If it is a file, Roxie chooses how to execute it by extension.
-- If it is not a file path, Roxie treats it as a command in your PATH.
-
-Supported file extensions:
-
-- `.py` -> `python3`
-- `.js` -> `node`
-- `.ts` -> `ts-node`
-- `.rb` -> `ruby`
-- `.php` -> `php`
-- `.pl` -> `perl`
-- `.sh` -> `bash`
-- `.go` -> `go run`
-- `.java` -> `java` (source-file mode, Java 11+)
-- `.swift` -> `swift`
-- `.c` -> compile with `gcc`, then run
-- `.cpp`, `.cc`, `.cxx` -> compile with `g++`, then run
-- `.rs` -> compile with `rustc`, then run
-
-If a file has executable permissions, Roxie runs it directly.
-
-## `fetch` Behavior
-
-`fetch` performs an HTTP GET request and caches the response locally.
-
-- Remote internet examples:
-  - `fetch https://api.github.com`
-  - `fetch api.github.com` (auto-expands to `https://api.github.com`)
-- Local API examples:
-  - `fetch http://localhost:3000/health`
-  - `fetch localhost:3000/health`
-  - `fetch /health` (uses `ROXIE_LOCAL_API_BASE` or defaults to `http://localhost:8080`)
-
-Cache details:
-
-- Cache location: `.roxie-cache/fetch/`
-- Cache key: URL hash
-- Default TTL: 5 minutes
-- Use `--refresh` to bypass cache and fetch fresh data
-
-## Example Session
-
-```text
-<< help
-<< run hello.py
-<< run echo "hi from roxie"
-<< clear
-<< exit
+```json
+{
+  "terminal.integrated.profiles.linux": {
+    "Roxie CLI": {
+      "path": "/usr/local/bin/roxie-cli"
+    }
+  },
+  "terminal.integrated.defaultProfile.linux": "Roxie CLI"
+}
 ```
+
+After saving settings, open a new terminal in VS Code.
