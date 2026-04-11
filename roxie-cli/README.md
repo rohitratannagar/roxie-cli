@@ -1,11 +1,40 @@
 # Roxie CLI
 
-Roxie CLI is a small interactive shell written in Go.
-It starts a REPL and lets you run files or commands from one prompt.
+Roxie CLI is an interactive shell written in Go.
+It now behaves like a normal CLI shell, so you can run built-ins and also execute regular system commands directly (similar flow to zsh/PowerShell usage in an IDE terminal).
 
 ## Requirements
 
 - Go 1.26+
+
+## Binary Releases (Internet Distribution)
+
+This project includes automated release files so other people can download binaries without installing Go.
+
+- GoReleaser config: `.goreleaser.yml`
+- GitHub Actions workflow: `.github/workflows/release.yml`
+
+Supported release targets:
+
+- macOS: `amd64`, `arm64`
+- Linux: `amd64`, `arm64`
+- Windows: `amd64`, `arm64`
+
+How to publish a release:
+
+```bash
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+After tag push, GitHub Actions will:
+
+- build binaries for all targets
+- package archives
+- generate `checksums.txt`
+- create a GitHub Release with attached artifacts
+
+For detailed release docs, see `docs/releasing.md`.
 
 ## Run Locally
 
@@ -17,7 +46,7 @@ You should see:
 
 ```text
 Welcome to the Roxie CLI!
-<<
+rx :)
 ```
 
 ## Build
@@ -27,14 +56,51 @@ go build -o roxie-cli
 ./roxie-cli
 ```
 
+## Use As IDE Terminal Shell
+
+Build Roxie CLI, then point your IDE integrated terminal shell path to the built binary.
+
+For example:
+
+```bash
+go build -o roxie-cli
+```
+
+Then set terminal shell path to the absolute path of `roxie-cli`.
+
 ## Commands
 
 - `help` - show all available commands
 - `help <command>` - show one command description
+- `cd [directory]` - change current directory
+- `pwd` - print current directory
 - `run <file-or-command> [args...]` - run a supported file or a system command
 - `fetch <url-or-endpoint> [--refresh]` - fetch API/web response with local cache
 - `clear` - clear the terminal screen
 - `exit` - quit the CLI
+
+Any input that is not a built-in command is executed by your system shell.
+Examples:
+
+- `ls -la`
+- `git status`
+- `echo "hello" | wc -c`
+
+## Colors
+
+Roxie uses ANSI colors for the welcome message and prompt when the terminal supports it.
+
+- To disable colors for any session:
+  - `NO_COLOR=1 roxie-cli`
+- Prompt style stays `rx :)` (with colors when enabled).
+
+## Non-Interactive Mode
+
+Run a single command and exit:
+
+```bash
+./roxie-cli -c "echo hi from roxie"
+```
 
 ## `run` Behavior
 
@@ -83,9 +149,10 @@ Cache details:
 ## Example Session
 
 ```text
-<< help
-<< run hello.py
-<< run echo "hi from roxie"
-<< clear
-<< exit
+rx :) help
+rx :) cd ..
+rx :) ls
+rx :) run hello.py
+rx :) fetch https://api.github.com
+rx :) exit
 ```

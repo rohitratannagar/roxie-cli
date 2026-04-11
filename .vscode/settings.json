@@ -1,0 +1,9 @@
+{
+    "terminal.integrated.profiles.osx": {
+    "Roxie CLI": {
+      "path": "/Users/rratanna/Desktop/CLI/roxie-cli/roxie-cli",
+      "args": []
+    }
+  },
+  "terminal.integrated.defaultProfile.osx": "Roxie CLI"
+}
